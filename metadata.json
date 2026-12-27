@@ -1,0 +1,6 @@
+{
+  "name": "Venture Zone — Independent Business Consultants in Dubai",
+  "description": "Independent business consultancy in Dubai advising founders and SMEs on Free Zone vs Mainland structures, business planning, corporate tax readiness, and banking guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

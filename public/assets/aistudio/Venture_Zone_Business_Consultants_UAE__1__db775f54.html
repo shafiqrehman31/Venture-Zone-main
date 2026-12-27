@@ -1,0 +1,1859 @@
+<!-- Google Fonts: Hanken Grotesk & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#ff0031',
+              hover: '#e1002b',
+              soft: '#fff1f4',
+              border: '#fecdd6'
+            },
+            teal: {
+              DEFAULT: '#00b294',
+              hover: '#00997f',
+              soft: '#e6f7f4',
+              border: '#99e0d5'
+            },
+            ink: {
+              DEFAULT: '#1A1F2C',
+              muted: '#4B5563'
+            },
+            whatsapp: '#00b294',
+            surface: '#F8FAFC'
+          },
+          fontFamily: {
+            sans: ['Hanken Grotesk', 'Poppins', 'sans-serif'],
+            display: ['Poppins', 'Hanken Grotesk', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    html {
+      scroll-behavior: auto;
+    }
+    body {
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: #111827;
+      font-family: 'Hanken Grotesk', 'Poppins', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Poppins', 'Hanken Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+    }
+    .page-section {
+      display: none;
+      animation: fadeIn 0.18s ease-in-out;
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nav-link.active {
+      color: #ff0031;
+      font-weight: 700;
+      background-color: #fff1f4;
+      border-bottom: 2px solid #ff0031;
+      border-radius: 0.5rem 0.5rem 0 0;
+    }
+    .slot-btn.selected {
+      background-color: #ff0031;
+      color: #ffffff;
+      border-color: #ff0031;
+    }
+    .selector-card.active-choice {
+      border-color: #ff0031;
+      background-color: #fff1f4;
+      box-shadow: 0 0 0 1px #ff0031;
+    }
+    .selector-card.active-choice .choice-icon {
+      background-color: #ff0031;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="antialiased overflow-x-hidden flex flex-col min-h-screen">
+
+  <!-- Top Utility Strip -->
+  <div class="bg-[#0A0A0A] text-white text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-slate-300 font-medium">
+        <span>Dubai Consultancy Desk &middot; Mon–Sat 9 AM – 8 PM GST &middot; +971 52 732 9994</span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button onclick="openBookingModal('Other')"
+                class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold transition border border-white/10">
+          <i class="fas fa-phone-alt text-brand text-[10px]"></i> Speak to an Advisor
+        </button>
+        <a href="https://wa.me/971527329994?text=Hello%20Venture%20Zone%2C%20I%20would%20like%20to%20book%20a%20business%20consultation."
+           target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-teal hover:bg-teal-hover text-white font-semibold transition shadow-sm">
+          <i class="fab fa-whatsapp"></i> WhatsApp Instant Desk
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY HEADER & NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-2">
+
+        <!-- Exact Brand Logo SVG (#00b294 teal left wing, #ff0031 crimson red right sweep) -->
+        <button onclick="navigateTo('home')" class="flex items-center focus:outline-none group shrink-0" aria-label="Venture Zone Home">
+          <svg class="h-10 sm:h-11 w-auto" viewBox="0 0 210 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(86, 2) scale(0.95)">
+              <path d="M4 6C4 3.5 6 2 8.2 2H15.5L21 12.5C17.5 13 13 12.2 10 9.8L4 6Z" fill="#00b294"/>
+              <path d="M7.5 14C11.5 16.5 16.5 16.8 20.5 14.5L29 2H37.5C39.2 2 40.3 3.7 39.5 5.3L24.2 31.5C22.4 34.6 17.8 34.6 16 31.5L7.5 14Z" fill="#ff0031"/>
+            </g>
+            <text x="105" y="49" text-anchor="middle" font-family="'Poppins', 'Hanken Grotesk', sans-serif" font-weight="800" font-size="25" letter-spacing="-0.6">
+              <tspan fill="#ff0031">Venture</tspan>
+              <tspan fill="#00b294" dx="4">Zone</tspan>
+            </text>
+          </svg>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden xl:flex items-center gap-0.5 text-[13px] font-semibold text-slate-700" aria-label="Main Navigation">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-2.5 py-2 rounded-lg hover:text-brand hover:bg-brand-soft transition">Home</button>
+          <button onclick="navigateTo('freezone-mainland')" data-nav="freezone-mainland" class="nav-link px-2.5 py-2 rounded-lg hover:text-brand hover:bg-brand-soft transition">Free Zone vs Mainland</button>
+          <button onclick="navigateTo('services')" data-nav="services" class="nav-link px-2.5 py-2 rounded-lg hover:text-brand hover:bg-brand-soft transition">Consultancy Services</button>
+          <button onclick="navigateTo('tax')" data-nav="tax" class="nav-link px-2.5 py-2 rounded-lg hover:text-brand hover:bg-brand-soft transition">Tax Advisory</button>
+          <button onclick="navigateTo('banking')" data-nav="banking" class="nav-link px-2.5 py-2 rounded-lg hover:text-brand hover:bg-brand-soft transition">Banking Guidance</button>
+          <button onclick="navigateTo('guides')" data-nav="guides" class="nav-link px-2.5 py-2 rounded-lg hover:text-brand hover:bg-brand-soft transition">Guides</button>
+          <button onclick="navigateTo('about')" data-nav="about" class="nav-link px-2.5 py-2 rounded-lg hover:text-brand hover:bg-brand-soft transition">About</button>
+          <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link px-2.5 py-2 rounded-lg hover:text-brand hover:bg-brand-soft transition">Contact</button>
+        </nav>
+
+        <!-- Header Action Button -->
+        <div class="hidden sm:flex items-center gap-2.5 shrink-0">
+          <button onclick="openBookingModal('Other')"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal hover:bg-teal-hover text-white font-semibold text-sm transition shadow-sm">
+            <i class="far fa-calendar-check"></i>
+            <span>Book a Free Consultation</span>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-xl border border-slate-200 text-ink hover:bg-slate-50" aria-label="Toggle Menu">
+          <i class="fas fa-bars text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden xl:hidden pb-4 pt-2 border-t border-slate-100 space-y-1">
+        <button onclick="navigateTo('home')" data-nav="home" class="nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700">Home</button>
+        <button onclick="navigateTo('freezone-mainland')" data-nav="freezone-mainland" class="nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700">Free Zone vs Mainland</button>
+        <button onclick="navigateTo('services')" data-nav="services" class="nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700">Consultancy Services</button>
+        <button onclick="navigateTo('tax')" data-nav="tax" class="nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700">Tax Advisory</button>
+        <button onclick="navigateTo('banking')" data-nav="banking" class="nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700">Banking Guidance</button>
+        <button onclick="navigateTo('guides')" data-nav="guides" class="nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700">Guides</button>
+        <button onclick="navigateTo('about')" data-nav="about" class="nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700">About</button>
+        <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700">Contact</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN SPA CONTENT ==================== -->
+  <main class="flex-1">
+
+    <!-- ================================================================ -->
+    <!-- 1. HOME PAGE                                                     -->
+    <!-- ================================================================ -->
+    <section id="page-home" class="page-section active">
+      <!-- Hero Section -->
+      <div class="relative bg-white/90 border-b border-slate-200 overflow-hidden py-12 sm:py-16">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Column -->
+            <div class="lg:col-span-6 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
+              <div class="inline-block text-brand text-xs font-bold tracking-wide uppercase mb-3">
+                Independent Business Consultancy &middot; Free 30-Minute Consultation
+              </div>
+              <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] text-ink mb-4">
+                Business Consultancy in Dubai for Founders Who Want the Right Start
+              </h1>
+              <p class="text-ink-muted text-base sm:text-lg leading-relaxed mb-5">
+                Venture Zone is an independent team of business consultants in the UAE. We help you choose the right structure, plan your business and prepare for tax and banking, so every decision is made with clear advice.
+              </p>
+
+              <ul class="space-y-2 text-sm font-semibold text-ink mb-6">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-teal-soft text-teal flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-check text-[10px]"></i></span>
+                  <span>Independent advice tailored to your business model</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-teal-soft text-teal flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-check text-[10px]"></i></span>
+                  <span>Clear written recommendation after every consultation</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-teal-soft text-teal flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-check text-[10px]"></i></span>
+                  <span>Corporate tax, VAT &amp; banking document guidance</span>
+                </li>
+              </ul>
+
+              <div class="flex flex-col sm:flex-row gap-3 mb-5">
+                <button onclick="openBookingModal('Other')" class="px-6 py-3.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-sm sm:text-base transition shadow-sm">
+                  Book a Free Consultation
+                </button>
+                <a href="https://wa.me/971527329994?text=Hello%20Venture%20Zone%2C%20I%20would%20like%20to%20book%20a%20business%20consultation."
+                   target="_blank" rel="noopener noreferrer"
+                   class="px-6 py-3.5 rounded-xl bg-teal hover:bg-teal-hover text-white font-semibold text-sm sm:text-base transition flex items-center justify-center gap-2 shadow-sm">
+                  <i class="fab fa-whatsapp text-lg"></i> Talk to an Advisor on WhatsApp
+                </a>
+              </div>
+
+              <button onclick="document.getElementById('home-reviews').scrollIntoView({behavior:'smooth'})"
+                      class="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm text-slate-600 hover:text-brand transition text-left">
+                <span class="inline-flex items-center gap-1 text-amber-500 font-bold">
+                  <i class="fas fa-star"></i> 4.9/5
+                </span>
+                <span class="font-semibold text-ink">from 300+ Google reviews</span>
+                <span class="text-slate-300">&middot;</span>
+                <span>300+ founders advised</span>
+                <span class="text-slate-300">&middot;</span>
+                <span>8+ years in Dubai</span>
+              </button>
+            </div>
+
+            <!-- Right Column: Quick Consultation Selector Card -->
+            <div class="lg:col-span-6">
+              <div class="bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-8">
+                <div class="flex items-center justify-between mb-3">
+                  <h2 class="font-display text-xl font-extrabold text-ink">Quick Consultation Selector</h2>
+                  <span class="text-xs font-bold text-teal bg-teal-soft px-2.5 py-1 rounded-full">Free 30-Min Call</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden mb-4 flex">
+                  <div class="w-1/2 bg-gradient-to-r from-brand to-teal"></div>
+                </div>
+                <p class="text-sm text-ink-muted mb-4">
+                  Choose the advisory topic you would like to discuss with a consultant:
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4" id="hero-topic-grid">
+                  <button type="button" onclick="selectHeroTopic(this, 'Free Zone vs Mainland')" class="selector-card active-choice text-left p-3.5 rounded-2xl border border-slate-200 transition flex items-start gap-3">
+                    <span class="choice-icon w-9 h-9 rounded-xl bg-slate-100 text-ink flex items-center justify-center shrink-0 transition">
+                      <i class="fas fa-balance-scale text-sm"></i>
+                    </span>
+                    <div>
+                      <div class="font-bold text-ink text-sm">Free Zone vs Mainland</div>
+                      <div class="text-xs text-slate-500">Structure comparison</div>
+                    </div>
+                  </button>
+
+                  <button type="button" onclick="selectHeroTopic(this, 'Business planning')" class="selector-card text-left p-3.5 rounded-2xl border border-slate-200 hover:border-brand/50 transition flex items-start gap-3">
+                    <span class="choice-icon w-9 h-9 rounded-xl bg-slate-100 text-ink flex items-center justify-center shrink-0 transition">
+                      <i class="fas fa-chart-line text-sm"></i>
+                    </span>
+                    <div>
+                      <div class="font-bold text-ink text-sm">Business planning</div>
+                      <div class="text-xs text-slate-500">Feasibility &amp; market entry</div>
+                    </div>
+                  </button>
+
+                  <button type="button" onclick="selectHeroTopic(this, 'Tax advisory')" class="selector-card text-left p-3.5 rounded-2xl border border-slate-200 hover:border-brand/50 transition flex items-start gap-3">
+                    <span class="choice-icon w-9 h-9 rounded-xl bg-slate-100 text-ink flex items-center justify-center shrink-0 transition">
+                      <i class="fas fa-file-invoice-dollar text-sm"></i>
+                    </span>
+                    <div>
+                      <div class="font-bold text-ink text-sm">Tax advisory</div>
+                      <div class="text-xs text-slate-500">Corporate tax &amp; VAT</div>
+                    </div>
+                  </button>
+
+                  <button type="button" onclick="selectHeroTopic(this, 'Banking guidance')" class="selector-card text-left p-3.5 rounded-2xl border border-slate-200 hover:border-brand/50 transition flex items-start gap-3">
+                    <span class="choice-icon w-9 h-9 rounded-xl bg-slate-100 text-ink flex items-center justify-center shrink-0 transition">
+                      <i class="fas fa-university text-sm"></i>
+                    </span>
+                    <div>
+                      <div class="font-bold text-ink text-sm">Banking guidance</div>
+                      <div class="text-xs text-slate-500">Document preparation</div>
+                    </div>
+                  </button>
+                </div>
+
+                <div class="px-4 py-3 rounded-xl bg-surface border border-slate-200 text-xs text-slate-600 mb-4 flex items-center justify-between">
+                  <span>Selected focus:</span>
+                  <strong id="hero-selected-topic" class="text-ink">Free Zone vs Mainland</strong>
+                </div>
+
+                <button onclick="openBookingWithHeroTopic()" class="w-full py-3.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-sm sm:text-base transition shadow-sm flex items-center justify-center gap-2">
+                  <span>Book a Free Consultation</span>
+                  <i class="fas fa-arrow-right text-xs"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- What We Help With -->
+      <div class="bg-surface/90 py-14 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <p class="text-brand font-bold text-xs uppercase tracking-wider mb-1.5">What We Help With</p>
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-ink">Business Consulting Services in Dubai</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 hover:border-brand/50 shadow-sm transition flex flex-col justify-between">
+              <div>
+                <div class="w-11 h-11 rounded-xl bg-brand-soft text-brand flex items-center justify-center mb-4">
+                  <i class="fas fa-balance-scale text-lg"></i>
+                </div>
+                <h3 class="font-display text-lg font-bold text-ink mb-2">Free Zone vs Mainland Advice</h3>
+                <p class="text-ink-muted text-sm leading-relaxed mb-5">
+                  Compare structures by activity, cost range and market access before you decide.
+                </p>
+              </div>
+              <button onclick="navigateTo('freezone-mainland')" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:text-brand-hover transition">
+                Compare Free Zone vs Mainland <i class="fas fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 hover:border-brand/50 shadow-sm transition flex flex-col justify-between">
+              <div>
+                <div class="w-11 h-11 rounded-xl bg-brand-soft text-brand flex items-center justify-center mb-4">
+                  <i class="fas fa-chart-line text-lg"></i>
+                </div>
+                <h3 class="font-display text-lg font-bold text-ink mb-2">Business Planning &amp; Market Entry</h3>
+                <p class="text-ink-muted text-sm leading-relaxed mb-5">
+                  Business plans, feasibility reviews and market entry advice for the UAE.
+                </p>
+              </div>
+              <button onclick="navigateTo('services')" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:text-brand-hover transition">
+                View Consultancy Services <i class="fas fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 hover:border-brand/50 shadow-sm transition flex flex-col justify-between">
+              <div>
+                <div class="w-11 h-11 rounded-xl bg-brand-soft text-brand flex items-center justify-center mb-4">
+                  <i class="fas fa-file-invoice-dollar text-lg"></i>
+                </div>
+                <h3 class="font-display text-lg font-bold text-ink mb-2">Tax Advisory</h3>
+                <p class="text-ink-muted text-sm leading-relaxed mb-5">
+                  Corporate tax and VAT advice so you understand your obligations from day one.
+                </p>
+              </div>
+              <button onclick="navigateTo('tax')" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:text-brand-hover transition">
+                Explore Tax Advisory <i class="fas fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 hover:border-brand/50 shadow-sm transition flex flex-col justify-between">
+              <div>
+                <div class="w-11 h-11 rounded-xl bg-brand-soft text-brand flex items-center justify-center mb-4">
+                  <i class="fas fa-university text-lg"></i>
+                </div>
+                <h3 class="font-display text-lg font-bold text-ink mb-2">Banking Guidance</h3>
+                <p class="text-ink-muted text-sm leading-relaxed mb-5">
+                  Know which bank suits your business and what documents to prepare.
+                </p>
+              </div>
+              <button onclick="navigateTo('banking')" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:text-brand-hover transition">
+                See Banking Guidance <i class="fas fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why Venture Zone -->
+      <div class="bg-white/95 py-14 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5">
+              <p class="text-brand font-bold text-xs uppercase tracking-wider mb-1.5">Why Venture Zone</p>
+              <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-ink mb-3">Why Founders Choose Our Business Consultants</h2>
+              <p class="text-ink-muted leading-relaxed mb-5">
+                Independent, practical advice with no sales packages—focused on structure clarity, tax readiness, and banking preparation.
+              </p>
+              <button onclick="openBookingModal('Business planning')" class="px-6 py-3.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-semibold text-sm transition">
+                Book a Free Consultation
+              </button>
+            </div>
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl bg-surface border border-slate-200">
+                <i class="fas fa-shield-alt text-brand text-xl mb-2.5"></i>
+                <h3 class="font-bold text-ink mb-1">Independent advice</h3>
+                <p class="text-ink-muted text-sm">We recommend what fits your business, not a package.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-surface border border-slate-200">
+                <i class="fas fa-file-alt text-brand text-xl mb-2.5"></i>
+                <h3 class="font-bold text-ink mb-1">Written recommendations</h3>
+                <p class="text-ink-muted text-sm">Clear, written recommendations after every consultation.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-surface border border-slate-200">
+                <i class="fas fa-award text-brand text-xl mb-2.5"></i>
+                <h3 class="font-bold text-ink mb-1">Experienced advisors</h3>
+                <p class="text-ink-muted text-sm">8+ years advising founders and SMEs in Dubai.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-surface border border-slate-200">
+                <i class="fas fa-user-check text-brand text-xl mb-2.5"></i>
+                <h3 class="font-bold text-ink mb-1">One point of contact</h3>
+                <p class="text-ink-muted text-sm">Dedicated guidance from first call to follow-up.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works -->
+      <div class="bg-surface/90 py-14 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <p class="text-brand font-bold text-xs uppercase tracking-wider mb-1.5">Simple Process</p>
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-ink">How Our Consultation Works</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200">
+              <span class="w-9 h-9 rounded-full bg-brand text-white font-display font-bold text-sm flex items-center justify-center mb-3">01</span>
+              <p class="font-bold text-ink text-base mb-1">Book your slot</p>
+              <p class="text-ink-muted text-sm">Book a free consultation at a time that suits you.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200">
+              <span class="w-9 h-9 rounded-full bg-brand text-white font-display font-bold text-sm flex items-center justify-center mb-3">02</span>
+              <p class="font-bold text-ink text-base mb-1">Share your goals</p>
+              <p class="text-ink-muted text-sm">Tell us about your business and goals.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200">
+              <span class="w-9 h-9 rounded-full bg-brand text-white font-display font-bold text-sm flex items-center justify-center mb-3">03</span>
+              <p class="font-bold text-ink text-base mb-1">Written recommendation</p>
+              <p class="text-ink-muted text-sm">Receive a written recommendation on structure, costs to plan for and next steps.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200">
+              <span class="w-9 h-9 rounded-full bg-brand text-white font-display font-bold text-sm flex items-center justify-center mb-3">04</span>
+              <p class="font-bold text-ink text-base mb-1">Ongoing clarity</p>
+              <p class="text-ink-muted text-sm">Get follow-up advice on tax and banking when you need it.</p>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <button onclick="openBookingModal('Other')" class="px-8 py-3.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-base transition shadow-sm">
+              Book a Free Consultation
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews Section (5 Founder Reviews) -->
+      <div id="home-reviews" class="bg-white/95 py-14 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <p class="text-brand font-bold text-xs uppercase tracking-wider mb-1.5">Client Feedback</p>
+              <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-ink">What Founders Say About Our Consultancy</h2>
+            </div>
+            <div class="inline-flex items-center gap-3 px-4 py-3 rounded-xl bg-surface border border-slate-200 shadow-sm">
+              <div class="text-amber-500 text-base">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <div class="text-sm">
+                <div class="font-extrabold text-ink">4.9 / 5 Google Rating</div>
+                <div class="text-slate-500 text-xs">300+ verified reviews</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="bg-surface border border-slate-200 rounded-2xl p-5 shadow-sm">
+              <div class="text-amber-500 text-xs mb-2.5"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              <p class="text-slate-700 text-sm leading-relaxed mb-4">
+                "Their clarity during the Free Zone vs Mainland comparison saved us months of second-guessing."
+              </p>
+              <div class="font-bold text-ink text-sm">Daniel Mercer</div>
+              <div class="text-slate-500 text-xs">Founder, Northbridge Digital</div>
+            </div>
+
+            <div class="bg-surface border border-slate-200 rounded-2xl p-5 shadow-sm">
+              <div class="text-amber-500 text-xs mb-2.5"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              <p class="text-slate-700 text-sm leading-relaxed mb-4">
+                "Honest, independent advice with no pressure. The written summary helped our board plan."
+              </p>
+              <div class="font-bold text-ink text-sm">Ayesha Tariq</div>
+              <div class="text-slate-500 text-xs">Director, Crescent Advisory</div>
+            </div>
+
+            <div class="bg-surface border border-slate-200 rounded-2xl p-5 shadow-sm">
+              <div class="text-amber-500 text-xs mb-2.5"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              <p class="text-slate-700 text-sm leading-relaxed mb-4">
+                "The corporate tax readiness session gave us total peace of mind and clear record-keeping steps."
+              </p>
+              <div class="font-bold text-ink text-sm">Rohan Deshmukh</div>
+              <div class="text-slate-500 text-xs">Managing Partner, FinEdge Labs</div>
+            </div>
+
+            <div class="bg-surface border border-slate-200 rounded-2xl p-5 shadow-sm">
+              <div class="text-amber-500 text-xs mb-2.5"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              <p class="text-slate-700 text-sm leading-relaxed mb-4">
+                "Practical guidance on preparing our business plan and banking documentation before approaching banks."
+              </p>
+              <div class="font-bold text-ink text-sm">Faisal Al-Harbi</div>
+              <div class="text-slate-500 text-xs">CEO, Horizon Supply Co.</div>
+            </div>
+
+            <div class="bg-surface border border-slate-200 rounded-2xl p-5 shadow-sm">
+              <div class="text-amber-500 text-xs mb-2.5"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              <p class="text-slate-700 text-sm leading-relaxed mb-4">
+                "Very responsive advisors who explained VAT thresholds and client-region notes in plain English."
+              </p>
+              <div class="font-bold text-ink text-sm">Clara Lindholm</div>
+              <div class="text-slate-500 text-xs">Co-Founder, Nordik Commerce</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Free Guide Banner & FAQ -->
+      <div class="bg-surface/90 py-14 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div class="bg-white rounded-3xl border border-slate-200 p-7 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div class="max-w-2xl">
+              <span class="inline-block px-3 py-1 rounded-full bg-brand-soft text-brand border border-brand-border text-xs font-bold uppercase tracking-wider mb-2">Free PDF Guide</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ink mb-2">Free Guide: Free Zone vs Mainland in the UAE</h2>
+              <p class="text-ink-muted text-base leading-relaxed">
+                A plain-language comparison of ownership, market access, office needs and tax for each structure.
+              </p>
+            </div>
+            <button onclick="openGuideModal()" class="shrink-0 px-7 py-3.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-base transition shadow-sm inline-flex items-center gap-2">
+              <i class="fas fa-file-pdf"></i> Download the Free Guide
+            </button>
+          </div>
+
+          <div class="max-w-4xl mx-auto">
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ink text-center mb-6">Frequently Asked Questions</h2>
+            <div class="space-y-3" id="faq-container">
+              <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-4 text-left font-bold text-ink hover:bg-slate-50 transition">
+                  <span>What does a business consultant in Dubai do?</span>
+                  <i class="fas fa-chevron-down text-brand text-sm transition-transform"></i>
+                </button>
+                <div class="faq-answer hidden px-6 pb-4 text-ink-muted text-sm leading-relaxed border-t border-slate-100 pt-3">
+                  We advise on structure, planning, tax and banking so you make informed decisions.
+                </div>
+              </div>
+
+              <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-4 text-left font-bold text-ink hover:bg-slate-50 transition">
+                  <span>Is the first consultation free?</span>
+                  <i class="fas fa-chevron-down text-brand text-sm transition-transform"></i>
+                </button>
+                <div class="faq-answer hidden px-6 pb-4 text-ink-muted text-sm leading-relaxed border-t border-slate-100 pt-3">
+                  Yes, the first 30 minutes are free.
+                </div>
+              </div>
+
+              <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-4 text-left font-bold text-ink hover:bg-slate-50 transition">
+                  <span>Do you issue licenses or visas?</span>
+                  <i class="fas fa-chevron-down text-brand text-sm transition-transform"></i>
+                </button>
+                <div class="faq-answer hidden px-6 pb-4 text-ink-muted text-sm leading-relaxed border-t border-slate-100 pt-3">
+                  No. Licenses and visas are issued only by UAE authorities. We provide advice.
+                </div>
+              </div>
+
+              <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-4 text-left font-bold text-ink hover:bg-slate-50 transition">
+                  <span>Can you help me choose a bank?</span>
+                  <i class="fas fa-chevron-down text-brand text-sm transition-transform"></i>
+                </button>
+                <div class="faq-answer hidden px-6 pb-4 text-ink-muted text-sm leading-relaxed border-t border-slate-100 pt-3">
+                  Yes, we explain the options and the documents banks usually ask for. Approval is decided by the bank.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final CTA -->
+      <div class="bg-white/95 py-12">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-ink mb-3">Talk to a Business Consultant in Dubai Today</h2>
+          <p class="text-ink-muted text-base sm:text-lg mb-6">Book a free 30-minute consultation and get clear advice for your next step.</p>
+          <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <button onclick="openBookingModal('Other')" class="px-8 py-3.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-base transition shadow-sm">
+              Book a Free Consultation
+            </button>
+            <a href="https://wa.me/971527329994?text=Hello%20Venture%20Zone%2C%20I%20would%20like%20to%20book%20a%20business%20consultation."
+               target="_blank" rel="noopener noreferrer"
+               class="px-8 py-3.5 rounded-xl bg-whatsapp hover:bg-teal-hover text-white font-semibold text-base transition inline-flex items-center justify-center gap-2 shadow-sm">
+              <i class="fab fa-whatsapp text-xl"></i> WhatsApp Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 2. FREE ZONE VS MAINLAND PAGE                                    -->
+    <!-- ================================================================ -->
+    <section id="page-freezone-mainland" class="page-section">
+      <div class="bg-white/95 border-b border-slate-200 py-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-brand font-bold text-xs uppercase tracking-wider mb-2">Structure Advisory</p>
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-ink mb-4">Free Zone vs Mainland in Dubai: Which Suits Your Business?</h1>
+          <p class="text-ink-muted text-base sm:text-lg max-w-3xl leading-relaxed">
+            The difference between free zone and mainland comes down to where you want to trade, the office you need and how you plan to grow. Here is a clear comparison, followed by free advice for your situation.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+        <div>
+          <h2 class="font-display text-2xl font-extrabold text-ink mb-4">Structure Comparison Matrix</h2>
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[600px]">
+              <thead>
+                <tr class="bg-ink text-white text-sm">
+                  <th class="py-4 px-6 font-semibold">Criteria</th>
+                  <th class="py-4 px-6 font-semibold">Dubai Mainland</th>
+                  <th class="py-4 px-6 font-semibold">Free Zone</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm text-slate-700">
+                <tr>
+                  <td class="py-4 px-6 font-bold text-ink">Foreign ownership</td>
+                  <td class="py-4 px-6">100% for most commercial and service activities</td>
+                  <td class="py-4 px-6">100% for all activities</td>
+                </tr>
+                <tr class="bg-surface">
+                  <td class="py-4 px-6 font-bold text-ink">Trading in the UAE local market</td>
+                  <td class="py-4 px-6">Unrestricted, including government tenders</td>
+                  <td class="py-4 px-6">Mainly B2B and international; local sales usually through a distributor</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 font-bold text-ink">Office</td>
+                  <td class="py-4 px-6">Physical office or virtual Ejari options</td>
+                  <td class="py-4 px-6">Flexi-desk options available</td>
+                </tr>
+                <tr class="bg-surface">
+                  <td class="py-4 px-6 font-bold text-ink">Corporate tax</td>
+                  <td class="py-4 px-6">0% up to AED 375,000 profit; 9% above</td>
+                  <td class="py-4 px-6">0% on qualifying income; 9% on non-qualifying</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-slate-500 mt-2 italic">
+            Note: The corporate tax figures in the table must be checked by your tax advisor before publishing or acting on them.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6">
+            <h2 class="font-display text-xl font-bold text-ink mb-3">Mainland vs Freezone: questions to ask yourself</h2>
+            <ul class="space-y-2.5 text-slate-700 text-sm">
+              <li class="flex items-start gap-3"><i class="fas fa-check-circle text-brand mt-1"></i><span>Will most of your customers be inside the UAE or abroad?</span></li>
+              <li class="flex items-start gap-3"><i class="fas fa-check-circle text-brand mt-1"></i><span>Do you need a physical office or shop?</span></li>
+              <li class="flex items-start gap-3"><i class="fas fa-check-circle text-brand mt-1"></i><span>Which business activities do you plan?</span></li>
+              <li class="flex items-start gap-3"><i class="fas fa-check-circle text-brand mt-1"></i><span>How many people will you hire in the first two years?</span></li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6">
+            <h2 class="font-display text-xl font-bold text-ink mb-3">How to choose the best free zone in UAE for your business</h2>
+            <p class="text-ink-muted text-sm leading-relaxed mb-4">
+              The best free zone depends on your activity, budget range and growth plans, not on one ranking. We compare options such as Meydan, IFZA, RAKEZ, SHAMS and DMCC against your needs during the consultation.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-lg bg-surface border border-slate-200 text-ink text-xs font-semibold">Meydan</span>
+              <span class="px-3 py-1 rounded-lg bg-surface border border-slate-200 text-ink text-xs font-semibold">IFZA</span>
+              <span class="px-3 py-1 rounded-lg bg-surface border border-slate-200 text-ink text-xs font-semibold">RAKEZ</span>
+              <span class="px-3 py-1 rounded-lg bg-surface border border-slate-200 text-ink text-xs font-semibold">SHAMS</span>
+              <span class="px-3 py-1 rounded-lg bg-surface border border-slate-200 text-ink text-xs font-semibold">DMCC</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-3xl p-7 sm:p-9 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <h3 class="font-display text-2xl font-extrabold text-ink mb-1.5">Not sure which is right for you?</h3>
+            <p class="text-ink-muted text-sm">Speak with an independent consultant or download our plain-language comparison PDF.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
+            <button onclick="openBookingModal('Free Zone vs Mainland')" class="px-6 py-3.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-sm transition">
+              Book a Free Consultation
+            </button>
+            <button onclick="openGuideModal()" class="px-6 py-3.5 rounded-xl bg-surface hover:bg-slate-100 border border-slate-300 text-ink font-semibold text-sm transition">
+              Download the Free Comparison Guide
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 3. BUSINESS CONSULTANCY SERVICES PAGE                            -->
+    <!-- ================================================================ -->
+    <section id="page-services" class="page-section">
+      <div class="bg-white/95 border-b border-slate-200 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <p class="text-brand font-bold text-xs uppercase tracking-wider mb-2">Advisory Services</p>
+            <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-ink mb-4">Business Consultancy Services in Dubai</h1>
+            <p class="text-ink-muted text-base sm:text-lg leading-relaxed mb-5">
+              From the first idea to your first year of trading, our management consultancy in Dubai gives you practical advice at each step.
+            </p>
+            <button onclick="openBookingModal('Business planning')" class="px-6 py-3.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-sm transition">
+              Book a Free Consultation
+            </button>
+          </div>
+          <div class="lg:col-span-5">
+            <!-- Embedded DIFC Architectural Archway Visual -->
+            <div class="rounded-2xl border border-slate-200 overflow-hidden shadow-sm bg-white">
+              <svg class="w-full h-56 sm:h-64 block" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DIFC architectural archway building">
+                <defs>
+                  <linearGradient id="skyDIFC" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#dbeafe"/>
+                    <stop offset="100%" stop-color="#f8fafc"/>
+                  </linearGradient>
+                  <linearGradient id="glassTower" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#64748b"/>
+                    <stop offset="55%" stop-color="#94a3b8"/>
+                    <stop offset="100%" stop-color="#cbd5e1"/>
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="360" fill="url(#skyDIFC)"/>
+                <!-- Glass tower -->
+                <polygon points="210,18 320,88 320,320 210,275" fill="url(#glassTower)"/>
+                <polygon points="320,88 435,28 435,310 320,320" fill="#475569" opacity="0.72"/>
+                <!-- Architectural grid lines -->
+                <g stroke="#e2e8f0" stroke-width="1" opacity="0.55">
+                  <line x1="235" y1="35" x2="235" y2="285"/><line x1="260" y1="52" x2="260" y2="295"/><line x1="285" y1="68" x2="285" y2="308"/>
+                  <line x1="350" y1="73" x2="350" y2="318"/><line x1="385" y1="55" x2="385" y2="314"/><line x1="415" y1="40" x2="415" y2="312"/>
+                </g>
+                <!-- Plaza floor -->
+                <polygon points="0,305 640,305 640,360 0,360" fill="#e5e7eb"/>
+                <!-- Left Archway Colonnade -->
+                <path d="M0 360 L0 40 L155 110 L155 360 L118 360 L118 190 C118 148 56 148 56 190 L56 360 Z" fill="#f3f1ed"/>
+                <path d="M155 110 L245 148 L245 360 L215 360 L215 215 C215 182 178 182 178 215 L178 360 L155 360 Z" fill="#ebe7e0"/>
+                <!-- Right Archway Colonnade -->
+                <path d="M640 360 L640 45 L475 115 L475 360 L512 360 L512 195 C512 152 578 152 578 195 L578 360 Z" fill="#f3f1ed"/>
+                <path d="M475 115 L395 150 L395 360 L422 360 L422 215 C422 184 456 184 456 215 L456 360 L475 360 Z" fill="#ebe7e0"/>
+                <!-- Subtle teal accent line -->
+                <rect x="0" y="354" width="640" height="6" fill="#00b294" opacity="0.65"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm">
+            <div>
+              <h3 class="font-display text-lg font-bold text-ink mb-2">Jurisdiction Advisory</h3>
+              <p class="text-ink-muted text-sm mb-5">A written recommendation on Free Zone or Mainland and suitable activities.</p>
+            </div>
+            <button onclick="openBookingModal('Free Zone vs Mainland')" class="w-full py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white text-sm font-semibold transition">Book a Free Consultation</button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm">
+            <div>
+              <h3 class="font-display text-lg font-bold text-ink mb-2">Business Plan Review</h3>
+              <p class="text-ink-muted text-sm mb-5">Feedback on your business plan and financial assumptions.</p>
+            </div>
+            <button onclick="openBookingModal('Business planning')" class="w-full py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white text-sm font-semibold transition">Book a Free Consultation</button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm">
+            <div>
+              <h3 class="font-display text-lg font-bold text-ink mb-2">Feasibility Review</h3>
+              <p class="text-ink-muted text-sm mb-5">An assessment of demand, competition and costs to plan for.</p>
+            </div>
+            <button onclick="openBookingModal('Business planning')" class="w-full py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white text-sm font-semibold transition">Book a Free Consultation</button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm">
+            <div>
+              <h3 class="font-display text-lg font-bold text-ink mb-2">Market Entry Advice</h3>
+              <p class="text-ink-muted text-sm mb-5">Guidance on entering the UAE market and finding first customers.</p>
+            </div>
+            <button onclick="openBookingModal('Business planning')" class="w-full py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white text-sm font-semibold transition">Book a Free Consultation</button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm">
+            <div>
+              <h3 class="font-display text-lg font-bold text-ink mb-2">Tax Advisory Session</h3>
+              <p class="text-ink-muted text-sm mb-5">Corporate tax and VAT advice for your business model.</p>
+            </div>
+            <button onclick="openBookingModal('Tax advisory')" class="w-full py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white text-sm font-semibold transition">Book a Free Consultation</button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm">
+            <div>
+              <h3 class="font-display text-lg font-bold text-ink mb-2">Banking Readiness Review</h3>
+              <p class="text-ink-muted text-sm mb-5">A check of the documents banks usually ask for.</p>
+            </div>
+            <button onclick="openBookingModal('Banking guidance')" class="w-full py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white text-sm font-semibold transition">Book a Free Consultation</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6">
+            <h2 class="font-display text-xl font-bold text-ink mb-3">Why work with management consulting firms in Dubai like ours</h2>
+            <ul class="space-y-2.5 text-slate-700 text-sm">
+              <li class="flex items-start gap-3"><i class="fas fa-check text-brand mt-1"></i><span>Local knowledge of how UAE structures, tax and banking fit together.</span></li>
+              <li class="flex items-start gap-3"><i class="fas fa-check text-brand mt-1"></i><span>Independent advice with no package to sell.</span></li>
+              <li class="flex items-start gap-3"><i class="fas fa-check text-brand mt-1"></i><span>Written recommendations you can act on.</span></li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-6">
+            <h2 class="font-display text-xl font-bold text-ink mb-3">Who we work with</h2>
+            <div class="flex flex-wrap gap-2.5">
+              <span class="px-4 py-2 rounded-xl bg-surface border border-slate-200 text-ink font-medium text-sm">First-time founders</span>
+              <span class="px-4 py-2 rounded-xl bg-surface border border-slate-200 text-ink font-medium text-sm">SMEs expanding to the UAE</span>
+              <span class="px-4 py-2 rounded-xl bg-surface border border-slate-200 text-ink font-medium text-sm">Freelancers and remote founders</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 4. TAX ADVISORY PAGE                                             -->
+    <!-- ================================================================ -->
+    <section id="page-tax" class="page-section">
+      <div class="bg-white/95 border-b border-slate-200 py-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-brand font-bold text-xs uppercase tracking-wider mb-2">Tax Consultancy UAE</p>
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-ink mb-4">Corporate Tax and VAT Consultants in the UAE</h1>
+          <p class="text-ink-muted text-base sm:text-lg max-w-3xl leading-relaxed">
+            Corporate tax UAE rules and VAT thresholds affect every new business. Our tax consultancy in the UAE explains what applies to you and how to plan for it.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-brand-soft text-brand flex items-center justify-center mb-3">
+              <i class="fas fa-landmark text-lg"></i>
+            </div>
+            <h2 class="font-display text-xl font-bold text-ink mb-3">Corporate tax advisory</h2>
+            <ul class="space-y-2.5 text-slate-700 text-sm">
+              <li class="flex items-start gap-3"><i class="fas fa-check-circle text-brand mt-1"></i><span>Whether your business falls under 0% or 9%</span></li>
+              <li class="flex items-start gap-3"><i class="fas fa-check-circle text-brand mt-1"></i><span>Qualifying income rules for free zone businesses</span></li>
+              <li class="flex items-start gap-3"><i class="fas fa-check-circle text-brand mt-1"></i><span>Record-keeping and deadlines to plan for</span></li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-brand-soft text-brand flex items-center justify-center mb-3">
+              <i class="fas fa-receipt text-lg"></i>
+            </div>
+            <h2 class="font-display text-xl font-bold text-ink mb-3">VAT advisory</h2>
+            <ul class="space-y-2.5 text-slate-700 text-sm">
+              <li class="flex items-start gap-3"><i class="fas fa-check-circle text-brand mt-1"></i><span>Whether your turnover reaches the VAT threshold</span></li>
+              <li class="flex items-start gap-3"><i class="fas fa-check-circle text-brand mt-1"></i><span>How VAT affects your pricing and invoices</span></li>
+              <li class="flex items-start gap-3"><i class="fas fa-check-circle text-brand mt-1"></i><span>Preparing for VAT filing support</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-brand-soft border-2 border-brand-border rounded-3xl p-7 sm:p-9 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-white text-brand border border-brand-border text-xs font-bold uppercase tracking-wider mb-2">Interactive Advisory Tool</span>
+            <h3 class="font-display text-2xl font-extrabold text-ink mb-1.5">Free Corporate Tax Readiness Check</h3>
+            <p class="text-ink-muted text-sm max-w-xl">
+              Answer five questions and an advisor will explain what applies to your business.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+            <button onclick="openTaxQuizModal()" class="px-7 py-3.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-sm transition shadow-sm">
+              Check My Tax Readiness
+            </button>
+            <button onclick="openBookingModal('Tax advisory')" class="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-ink font-semibold text-sm transition">
+              Book a Free Consultation
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 5. BANKING GUIDANCE PAGE                                         -->
+    <!-- ================================================================ -->
+    <section id="page-banking" class="page-section">
+      <div class="bg-white/95 border-b border-slate-200 py-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <p class="text-brand font-bold text-xs uppercase tracking-wider mb-2">Banking Advisory</p>
+            <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-ink mb-4">Choosing the Best Business Bank Account in the UAE</h1>
+            <p class="text-ink-muted text-base sm:text-lg leading-relaxed">
+              The best bank for business in the UAE depends on your activity, turnover and where your clients are. We help you compare options and prepare your documents.
+            </p>
+          </div>
+          <div class="lg:col-span-5">
+            <!-- Embedded Dubai Skyline Boardroom Visual -->
+            <div class="rounded-2xl border border-slate-200 overflow-hidden shadow-sm bg-white">
+              <svg class="w-full h-52 sm:h-60 block" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dubai skyline boardroom">
+                <defs>
+                  <linearGradient id="skyBoard" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#bae6fd"/>
+                    <stop offset="100%" stop-color="#f1f5f9"/>
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="360" fill="url(#skyBoard)"/>
+                <!-- Skyline towers -->
+                <rect x="330" y="95" width="36" height="175" fill="#94a3b8"/>
+                <polygon points="382,70 404,135 404,270 360,270 360,135" fill="#64748b"/>
+                <rect x="420" y="120" width="44" height="150" fill="#cbd5e1"/>
+                <rect x="480" y="55" width="48" height="215" fill="#475569"/>
+                <rect x="545" y="105" width="42" height="165" fill="#64748b"/>
+                <!-- Boardroom wall & table -->
+                <rect x="0" y="0" width="335" height="295" fill="#ece8e1"/>
+                <polygon points="0,295 640,295 640,360 0,360" fill="#d6d3cd"/>
+                <polygon points="60,265 430,265 465,332 25,332" fill="#e5dfd5"/>
+                <rect x="195" y="332" width="100" height="28" fill="#bfb8ad"/>
+                <!-- Chairs -->
+                <rect x="105" y="238" width="42" height="34" rx="6" fill="#94a3b8"/>
+                <rect x="175" y="238" width="42" height="34" rx="6" fill="#94a3b8"/>
+                <rect x="245" y="238" width="42" height="34" rx="6" fill="#94a3b8"/>
+                <rect x="315" y="238" width="42" height="34" rx="6" fill="#94a3b8"/>
+                <!-- Window frame -->
+                <rect x="328" y="0" width="10" height="295" fill="#334155"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+        <div>
+          <h2 class="font-display text-2xl font-extrabold text-ink mb-4">Digital vs Traditional Banks (General Information)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-bold text-ink text-lg">Wio Business</h3>
+                <span class="px-2.5 py-1 rounded-full bg-teal-soft text-teal text-xs font-semibold">Digital</span>
+              </div>
+              <p class="text-ink-muted text-sm mb-1.5">Often suited for startups, freelancers, and digital-first SMEs seeking streamlined onboarding.</p>
+              <p class="text-xs text-slate-500">Typical review timeframe: varies by compliance profile.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-bold text-ink text-lg">Mashreq NeoBiz</h3>
+                <span class="px-2.5 py-1 rounded-full bg-teal-soft text-teal text-xs font-semibold">Digital</span>
+              </div>
+              <p class="text-ink-muted text-sm mb-1.5">Digital business banking platform designed for growing SMEs and service businesses.</p>
+              <p class="text-xs text-slate-500">Typical review timeframe: varies by compliance profile.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-bold text-ink text-lg">RAKBANK</h3>
+                <span class="px-2.5 py-1 rounded-full bg-slate-100 text-ink text-xs font-semibold">Traditional</span>
+              </div>
+              <p class="text-ink-muted text-sm mb-1.5">Established UAE bank offering relationship-managed accounts and broad commercial services.</p>
+              <p class="text-xs text-slate-500">Typical review timeframe: longer due to enhanced due diligence.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-bold text-ink text-lg">Emirates NBD</h3>
+                <span class="px-2.5 py-1 rounded-full bg-slate-100 text-ink text-xs font-semibold">Traditional</span>
+              </div>
+              <p class="text-ink-muted text-sm mb-1.5">Major regional bank commonly used by trading firms and higher-turnover enterprises.</p>
+              <p class="text-xs text-slate-500">Typical review timeframe: longer due to enhanced due diligence.</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mt-2 italic">Note: Check each figure and minimum balance against the bank's own website before publishing.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6">
+          <h2 class="font-display text-xl font-bold text-ink mb-3">Documents banks usually ask for</h2>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-slate-700 text-sm">
+            <li class="flex items-center gap-3"><i class="fas fa-file-alt text-brand"></i><span>Valid passport</span></li>
+            <li class="flex items-center gap-3"><i class="fas fa-file-alt text-brand"></i><span>Company documents</span></li>
+            <li class="flex items-center gap-3"><i class="fas fa-file-alt text-brand"></i><span>Proof of address</span></li>
+            <li class="flex items-center gap-3"><i class="fas fa-file-alt text-brand"></i><span>Personal bank statements</span></li>
+            <li class="flex items-center gap-3 sm:col-span-2"><i class="fas fa-file-alt text-brand"></i><span>A short business plan and expected client regions</span></li>
+          </ul>
+        </div>
+
+        <div class="bg-brand-soft border-l-4 border-brand rounded-r-2xl p-5 text-sm text-ink">
+          <strong>Important Notice:</strong> Account approval is decided only by the bank after its own checks. Venture Zone provides guidance and document preparation advice, not guaranteed approval.
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-3xl p-7 sm:p-9 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <h3 class="font-display text-2xl font-extrabold text-ink mb-1.5">Free Banking Readiness Review</h3>
+            <p class="text-ink-muted text-sm">Share your business activity and our advisors will check what banks typically expect from your profile.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+            <button onclick="openBankReviewModal()" class="px-7 py-3.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-sm transition">
+              Review My Bank Documents
+            </button>
+            <button onclick="openBookingModal('Banking guidance')" class="px-6 py-3.5 rounded-xl bg-surface hover:bg-slate-100 border border-slate-300 text-ink font-semibold text-sm transition">
+              Book a Free Consultation
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 6. GUIDES PAGE                                                   -->
+    <!-- ================================================================ -->
+    <section id="page-guides" class="page-section">
+      <div class="bg-white/95 border-b border-slate-200 py-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-brand font-bold text-xs uppercase tracking-wider mb-2">Advisory Library</p>
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-ink mb-4">UAE Business Guides from Our Consultants</h1>
+          <p class="text-ink-muted text-base sm:text-lg max-w-3xl leading-relaxed">
+            Clear, independent articles to help founders understand structures, tax readiness, and banking preparation in the UAE.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="aspect-video w-full bg-slate-100 overflow-hidden border-b border-slate-100">
+                <svg class="w-full h-full object-cover" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="400" height="225" fill="#fff1f4"/>
+                  <rect x="36" y="38" width="328" height="149" rx="14" fill="#ffffff" stroke="#fecdd6"/>
+                  <circle cx="90" cy="86" r="18" fill="#ff0031" opacity="0.15"/>
+                  <path d="M84 86 L89 91 L98 81" stroke="#ff0031" stroke-width="3" fill="none"/>
+                  <rect x="124" y="74" width="190" height="10" rx="5" fill="#1A1F2C"/>
+                  <rect x="124" y="94" width="140" height="8" rx="4" fill="#94a3b8"/>
+                  <rect x="64" y="128" width="272" height="8" rx="4" fill="#e2e8f0"/>
+                  <rect x="64" y="146" width="210" height="8" rx="4" fill="#e2e8f0"/>
+                </svg>
+              </div>
+              <div class="p-5">
+                <span class="text-xs font-bold text-brand uppercase tracking-wider">Structure &amp; Planning</span>
+                <h3 class="font-display text-lg font-bold text-ink mt-1.5 mb-2">Questions to Answer Before Starting a Business in Dubai</h3>
+                <p class="text-ink-muted text-sm leading-relaxed mb-4">
+                  Clarify your target market, workspace requirements, and activity scope before committing to a structure.
+                </p>
+              </div>
+            </div>
+            <div class="px-5 pb-5">
+              <button onclick="openArticleModal(0)" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:text-brand-hover transition">
+                Read Guide <i class="fas fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="aspect-video w-full bg-slate-100 overflow-hidden border-b border-slate-100">
+                <svg class="w-full h-full object-cover" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="400" height="225" fill="#e6f7f4"/>
+                  <rect x="36" y="38" width="328" height="149" rx="14" fill="#ffffff" stroke="#99e0d5"/>
+                  <rect x="68" y="68" width="84" height="88" rx="10" fill="#00b294" opacity="0.14"/>
+                  <text x="110" y="122" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="26" fill="#00b294">9%</text>
+                  <rect x="174" y="76" width="154" height="10" rx="5" fill="#1A1F2C"/>
+                  <rect x="174" y="98" width="120" height="8" rx="4" fill="#94a3b8"/>
+                  <rect x="174" y="120" width="140" height="8" rx="4" fill="#e2e8f0"/>
+                </svg>
+              </div>
+              <div class="p-5">
+                <span class="text-xs font-bold text-teal uppercase tracking-wider">Tax Advisory</span>
+                <h3 class="font-display text-lg font-bold text-ink mt-1.5 mb-2">Corporate Tax in the UAE: What New Businesses Should Know</h3>
+                <p class="text-ink-muted text-sm leading-relaxed mb-4">
+                  A plain-language overview of 0% vs 9% corporate tax rules, qualifying income considerations, and record-keeping.
+                </p>
+              </div>
+            </div>
+            <div class="px-5 pb-5">
+              <button onclick="openArticleModal(1)" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:text-brand-hover transition">
+                Read Guide <i class="fas fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="aspect-video w-full bg-slate-100 overflow-hidden border-b border-slate-100">
+                <svg class="w-full h-full object-cover" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="400" height="225" fill="#f1f5f9"/>
+                  <rect x="36" y="38" width="328" height="149" rx="14" fill="#1A1F2C"/>
+                  <rect x="64" y="72" width="60" height="40" rx="6" fill="#00b294"/>
+                  <rect x="64" y="138" width="160" height="8" rx="4" fill="#94a3b8"/>
+                  <circle cx="316" cy="92" r="22" fill="#ff0031" opacity="0.85"/>
+                </svg>
+              </div>
+              <div class="p-5">
+                <span class="text-xs font-bold text-brand uppercase tracking-wider">Banking Guidance</span>
+                <h3 class="font-display text-lg font-bold text-ink mt-1.5 mb-2">Choosing the Best Business Bank Account in the UAE</h3>
+                <p class="text-ink-muted text-sm leading-relaxed mb-4">
+                  Compare digital vs traditional banking profiles and prepare the standard documents banks typically review.
+                </p>
+              </div>
+            </div>
+            <div class="px-5 pb-5">
+              <button onclick="openArticleModal(2)" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:text-brand-hover transition">
+                Read Guide <i class="fas fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="aspect-video w-full bg-slate-100 overflow-hidden border-b border-slate-100">
+                <svg class="w-full h-full object-cover" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="400" height="225" fill="#f8fafc"/>
+                  <rect x="44" y="48" width="144" height="129" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+                  <rect x="212" y="48" width="144" height="129" rx="12" fill="#fff1f4" stroke="#fecdd6"/>
+                  <rect x="66" y="76" width="100" height="10" rx="5" fill="#1A1F2C"/>
+                  <rect x="234" y="76" width="100" height="10" rx="5" fill="#ff0031"/>
+                </svg>
+              </div>
+              <div class="p-5">
+                <span class="text-xs font-bold text-brand uppercase tracking-wider">Comparison</span>
+                <h3 class="font-display text-lg font-bold text-ink mt-1.5 mb-2">Free Zone vs Mainland: Practical Decision Guide</h3>
+                <p class="text-ink-muted text-sm leading-relaxed mb-4">
+                  Understand local market access, office requirements, and tax considerations side by side.
+                </p>
+              </div>
+            </div>
+            <div class="px-5 pb-5">
+              <button onclick="navigateTo('freezone-mainland')" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:text-brand-hover transition">
+                View Comparison <i class="fas fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="aspect-video w-full bg-slate-100 overflow-hidden border-b border-slate-100">
+                <svg class="w-full h-full object-cover" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="400" height="225" fill="#e6f7f4"/>
+                  <rect x="52" y="44" width="296" height="137" rx="12" fill="#ffffff" stroke="#99e0d5"/>
+                  <rect x="82" y="74" width="18" height="18" rx="4" fill="#00b294"/>
+                  <rect x="114" y="78" width="180" height="10" rx="5" fill="#1A1F2C"/>
+                  <rect x="82" y="108" width="18" height="18" rx="4" fill="#00b294"/>
+                  <rect x="114" y="112" width="150" height="10" rx="5" fill="#64748b"/>
+                  <rect x="82" y="142" width="18" height="18" rx="4" fill="#00b294"/>
+                  <rect x="114" y="146" width="200" height="10" rx="5" fill="#94a3b8"/>
+                </svg>
+              </div>
+              <div class="p-5">
+                <span class="text-xs font-bold text-teal uppercase tracking-wider">Banking Readiness</span>
+                <h3 class="font-display text-lg font-bold text-ink mt-1.5 mb-2">Preparing Your Documents for a UAE Business Bank Account</h3>
+                <p class="text-ink-muted text-sm leading-relaxed mb-4">
+                  How to structure your business overview, source-of-funds notes, and client profile before applying.
+                </p>
+              </div>
+            </div>
+            <div class="px-5 pb-5">
+              <button onclick="openBookingModal('Banking guidance')" class="inline-flex items-center gap-2 text-sm font-bold text-brand hover:text-brand-hover transition">
+                Book a Free Consultation <i class="fas fa-arrow-right text-xs"></i>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 p-7 sm:p-9 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <h3 class="font-display text-2xl font-extrabold text-ink mb-1.5">Free Zone vs Mainland Comparison Guide (PDF)</h3>
+            <p class="text-ink-muted text-sm">Download our complete summary comparing ownership, local market access, office needs, and corporate tax.</p>
+          </div>
+          <button onclick="openGuideModal()" class="shrink-0 px-7 py-3.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-sm transition inline-flex items-center gap-2">
+            <i class="fas fa-file-pdf"></i> Download the Free Guide
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 7. ABOUT PAGE                                                    -->
+    <!-- ================================================================ -->
+    <section id="page-about" class="page-section">
+      <div class="bg-white/95 border-b border-slate-200 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <p class="text-brand font-bold text-xs uppercase tracking-wider mb-2">About Us</p>
+            <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-ink mb-4">About Venture Zone: Independent Business Consultants in Dubai</h1>
+            <p class="text-ink-muted text-base sm:text-lg leading-relaxed">
+              Venture Zone was founded to give international entrepreneurs and SMEs clear, unbiased advice before making major decisions in the UAE. As an independent consultancy, we focus purely on strategy, structure planning, tax readiness, and banking guidance—with no packages to push.
+            </p>
+          </div>
+          <div class="lg:col-span-5">
+            <!-- DIFC Architectural Archway Photo/Visual -->
+            <div class="rounded-2xl border border-slate-200 overflow-hidden shadow-sm bg-white">
+              <svg class="w-full h-56 sm:h-64 block" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DIFC archway building">
+                <defs>
+                  <linearGradient id="aboutSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#dbeafe"/>
+                    <stop offset="100%" stop-color="#f8fafc"/>
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="360" fill="url(#aboutSky)"/>
+                <polygon points="215,20 320,90 320,315 215,275" fill="#64748b"/>
+                <polygon points="320,90 435,30 435,310 320,315" fill="#475569" opacity="0.72"/>
+                <polygon points="0,305 640,305 640,360 0,360" fill="#e5e7eb"/>
+                <path d="M0 360 L0 40 L155 110 L155 360 L118 360 L118 190 C118 148 56 148 56 190 L56 360 Z" fill="#f3f1ed"/>
+                <path d="M640 360 L640 45 L475 115 L475 360 L512 360 L512 195 C512 152 578 152 578 195 L578 360 Z" fill="#f3f1ed"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+        <!-- Advisory Approach with Dubai Skyline Boardroom Visual -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-sm">
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slate-50">
+              <svg class="w-full h-56 sm:h-64 block" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dubai skyline boardroom">
+                <defs>
+                  <linearGradient id="aboutBoardSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#bae6fd"/>
+                    <stop offset="100%" stop-color="#f1f5f9"/>
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="360" fill="url(#aboutBoardSky)"/>
+                <rect x="330" y="95" width="36" height="175" fill="#94a3b8"/>
+                <polygon points="382,70 404,135 404,270 360,270 360,135" fill="#64748b"/>
+                <rect x="420" y="120" width="44" height="150" fill="#cbd5e1"/>
+                <rect x="480" y="55" width="48" height="215" fill="#475569"/>
+                <rect x="545" y="105" width="42" height="165" fill="#64748b"/>
+                <rect x="0" y="0" width="335" height="295" fill="#ece8e1"/>
+                <polygon points="0,295 640,295 640,360 0,360" fill="#d6d3cd"/>
+                <polygon points="60,265 430,265 465,332 25,332" fill="#e5dfd5"/>
+                <rect x="328" y="0" width="10" height="295" fill="#334155"/>
+              </svg>
+            </div>
+          </div>
+          <div class="lg:col-span-6 space-y-3">
+            <span class="text-xs font-bold text-teal uppercase tracking-wider">Advisory Approach</span>
+            <h2 class="font-display text-2xl font-extrabold text-ink">Unbiased Strategy Before Any Commitment</h2>
+            <p class="text-ink-muted text-sm leading-relaxed">
+              We review your activities, ownership goals, and cross-border cash flows before recommending a Free Zone or Mainland path. Every founder receives written notes covering tax readiness and bank documentation expectations.
+            </p>
+            <button onclick="openBookingModal('Business planning')" class="px-6 py-3 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-sm transition">
+              Book a Free Consultation
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="font-display text-2xl font-extrabold text-ink mb-5">Our Advisory Team</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm text-center">
+              <div class="w-16 h-16 rounded-full bg-brand-soft text-brand font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-3">TM</div>
+              <h3 class="font-bold text-ink text-lg">Tariq Al Mansoori</h3>
+              <p class="text-brand text-sm font-semibold mb-2">Business Strategist</p>
+              <p class="text-ink-muted text-sm">Advises founders on UAE market entry, structure comparisons, and feasibility planning.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm text-center">
+              <div class="w-16 h-16 rounded-full bg-teal-soft text-teal font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-3">NF</div>
+              <h3 class="font-bold text-ink text-lg">Nadia Farooq</h3>
+              <p class="text-brand text-sm font-semibold mb-2">Tax Advisor</p>
+              <p class="text-ink-muted text-sm">Guides SMEs on UAE corporate tax planning, qualifying income rules, and VAT readiness.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm text-center">
+              <div class="w-16 h-16 rounded-full bg-slate-100 text-ink font-display font-extrabold text-xl flex items-center justify-center mx-auto mb-3">OS</div>
+              <h3 class="font-bold text-ink text-lg">Omar Siddiqui</h3>
+              <p class="text-brand text-sm font-semibold mb-2">Banking Advisor</p>
+              <p class="text-ink-muted text-sm">Helps clients compare digital and traditional banks and prepare clean documentation packs.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <h3 class="font-bold text-ink text-lg mb-1.5">Location</h3>
+            <p class="text-ink-muted text-sm leading-relaxed">Dubai, United Arab Emirates</p>
+          </div>
+          <div>
+            <h3 class="font-bold text-ink text-lg mb-1.5">Legal Entity Details</h3>
+            <p class="text-ink-muted text-sm leading-relaxed">
+              Feelix Consulting Ltd, trading as VentureZone UAE<br />
+              License No. 2201174.01 (verify active license details before publishing)
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- 8. CONTACT PAGE                                                  -->
+    <!-- ================================================================ -->
+    <section id="page-contact" class="page-section">
+      <div class="bg-white/95 border-b border-slate-200 py-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-brand font-bold text-xs uppercase tracking-wider mb-2">Get In Touch</p>
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-ink mb-4">Book Your Free Business Consultation</h1>
+          <p class="text-ink-muted text-base sm:text-lg max-w-3xl leading-relaxed">
+            Tell us about your plans and an advisor will contact you within one business day.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+            <h2 class="font-display text-xl font-bold text-ink mb-4">Select a Preferred Time &amp; Send Your Details</h2>
+            <form id="contact-page-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">Preferred Consultation Time (GST)</label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <button type="button" onclick="selectInlineSlot(this)" class="slot-btn selected py-2 px-3 rounded-xl border border-slate-300 text-xs font-medium transition">Tomorrow 10:00 AM</button>
+                  <button type="button" onclick="selectInlineSlot(this)" class="slot-btn py-2 px-3 rounded-xl border border-slate-300 text-xs font-medium transition">Tomorrow 2:00 PM</button>
+                  <button type="button" onclick="selectInlineSlot(this)" class="slot-btn py-2 px-3 rounded-xl border border-slate-300 text-xs font-medium transition">In 2 Days 11:30 AM</button>
+                  <button type="button" onclick="selectInlineSlot(this)" class="slot-btn py-2 px-3 rounded-xl border border-slate-300 text-xs font-medium transition">In 2 Days 4:00 PM</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-ink mb-1">Full Name *</label>
+                  <input type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand focus:border-brand outline-none text-sm" placeholder="Your name" />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-ink mb-1">Email Address *</label>
+                  <input type="email" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand focus:border-brand outline-none text-sm" placeholder="you@company.com" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-ink mb-1">WhatsApp Number *</label>
+                  <input type="tel" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand focus:border-brand outline-none text-sm" placeholder="+971 52 732 9994" />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-ink mb-1">Topic</label>
+                  <select class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand focus:border-brand outline-none text-sm bg-white">
+                    <option>Free Zone vs Mainland</option>
+                    <option>Business planning</option>
+                    <option>Tax advisory</option>
+                    <option>Banking guidance</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-ink mb-1">Message</label>
+                <textarea rows="3" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand focus:border-brand outline-none text-sm" placeholder="Briefly tell us about your business goals..."></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-sm transition">
+                Book a Free Consultation
+              </button>
+              <div id="contact-success" class="hidden p-4 rounded-xl bg-teal-soft border border-teal-border text-ink text-sm">
+                <strong>Thank you!</strong> Your consultation request has been received. An advisor will contact you within one business day.
+              </div>
+            </form>
+          </div>
+
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm space-y-5">
+              <h2 class="font-display text-xl font-bold text-ink">Direct Contact</h2>
+              <a href="https://wa.me/971527329994?text=Hello%20Venture%20Zone%2C%20I%20would%20like%20to%20book%20a%20business%20consultation."
+                 target="_blank" rel="noopener noreferrer"
+                 class="w-full py-3.5 rounded-xl bg-whatsapp hover:bg-teal-hover text-white font-semibold text-sm flex items-center justify-center gap-2 transition">
+                <i class="fab fa-whatsapp text-lg"></i> Talk to an Advisor on WhatsApp
+              </a>
+              <div class="space-y-4 text-sm text-slate-700 pt-2">
+                <div class="flex items-start gap-3">
+                  <i class="fas fa-phone text-brand mt-1"></i>
+                  <div>
+                    <div class="font-semibold text-ink">Phone</div>
+                    <a href="tel:+971527329994" class="hover:text-brand transition">+971 52 732 9994</a>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <i class="fas fa-envelope text-brand mt-1"></i>
+                  <div>
+                    <div class="font-semibold text-ink">Email</div>
+                    <a href="mailto:hello@venturezoneuae.com" class="hover:text-brand transition">hello@venturezoneuae.com</a>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <i class="fas fa-map-marker-alt text-brand mt-1"></i>
+                  <div>
+                    <div class="font-semibold text-ink">Location</div>
+                    <div>Dubai, United Arab Emirates</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <i class="fas fa-clock text-brand mt-1"></i>
+                  <div>
+                    <div class="font-semibold text-ink">Opening Hours</div>
+                    <div>Mon–Sat, 9 AM – 8 PM GST</div>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-slate-100 flex items-center gap-3">
+                <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-9 h-9 rounded-lg bg-surface border border-slate-200 flex items-center justify-center text-ink hover:text-brand transition"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-surface border border-slate-200 flex items-center justify-center text-ink hover:text-brand transition"><i class="fab fa-instagram"></i></a>
+                <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X" class="w-9 h-9 rounded-lg bg-surface border border-slate-200 flex items-center justify-center text-ink hover:text-brand transition"><i class="fab fa-x-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER (Dark #0A0A0A) ==================== -->
+  <footer class="bg-[#0A0A0A] text-slate-300 pt-12 pb-8 border-t border-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-800">
+        <div class="md:col-span-5">
+          <div class="mb-3">
+            <svg class="h-10 w-auto" viewBox="0 0 210 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(86, 2) scale(0.95)">
+                <path d="M4 6C4 3.5 6 2 8.2 2H15.5L21 12.5C17.5 13 13 12.2 10 9.8L4 6Z" fill="#00b294"/>
+                <path d="M7.5 14C11.5 16.5 16.5 16.8 20.5 14.5L29 2H37.5C39.2 2 40.3 3.7 39.5 5.3L24.2 31.5C22.4 34.6 17.8 34.6 16 31.5L7.5 14Z" fill="#ff0031"/>
+              </g>
+              <text x="105" y="49" text-anchor="middle" font-family="'Poppins', 'Hanken Grotesk', sans-serif" font-weight="800" font-size="25" letter-spacing="-0.6">
+                <tspan fill="#ff0031">Venture</tspan>
+                <tspan fill="#00b294" dx="4">Zone</tspan>
+              </text>
+            </svg>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed mb-3">
+            Feelix Consulting Ltd, trading as VentureZone UAE<br />
+            License No. 2201174.01<br />
+            Dubai, United Arab Emirates &middot; <a href="mailto:hello@venturezoneuae.com" class="hover:text-white transition">hello@venturezoneuae.com</a>
+          </p>
+          <div class="flex items-center gap-2.5">
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 transition"><i class="fab fa-linkedin-in text-xs"></i></a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 transition"><i class="fab fa-instagram text-xs"></i></a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 transition"><i class="fab fa-x-twitter text-xs"></i></a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="text-white font-semibold text-sm mb-3">Consultancy</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><button onclick="navigateTo('freezone-mainland')" class="hover:text-white transition">Free Zone vs Mainland</button></li>
+            <li><button onclick="navigateTo('services')" class="hover:text-white transition">Consultancy Services</button></li>
+            <li><button onclick="navigateTo('tax')" class="hover:text-white transition">Tax Advisory</button></li>
+            <li><button onclick="navigateTo('banking')" class="hover:text-white transition">Banking Guidance</button></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-2">
+          <h4 class="text-white font-semibold text-sm mb-3">Resources</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><button onclick="navigateTo('home')" class="hover:text-white transition">Home</button></li>
+            <li><button onclick="navigateTo('guides')" class="hover:text-white transition">Guides</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-white transition">About</button></li>
+            <li><button onclick="navigateTo('contact')" class="hover:text-white transition">Contact</button></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-2">
+          <h4 class="text-white font-semibold text-sm mb-3">Get Started</h4>
+          <button onclick="openBookingModal('Other')" class="w-full py-2.5 px-4 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-xs transition mb-2.5">
+            Book a Free Consultation
+          </button>
+          <a href="https://wa.me/971527329994?text=Hello%20Venture%20Zone%2C%20I%20would%20like%20to%20book%20a%20business%20consultation."
+             target="_blank" rel="noopener noreferrer"
+             class="w-full py-2.5 px-4 rounded-xl bg-teal hover:bg-teal-hover text-white font-semibold text-xs transition flex items-center justify-center gap-1.5">
+            <i class="fab fa-whatsapp"></i> WhatsApp Us
+          </a>
+        </div>
+      </div>
+
+      <!-- Mandatory Policy Disclaimer -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p class="max-w-3xl text-center sm:text-left leading-relaxed">
+          Venture Zone is a private business consultancy. We are not a government office and do not issue licenses, visas or official documents.
+        </p>
+        <p>&copy; 2026 Feelix Consulting Ltd, trading as VentureZone UAE.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <a href="https://wa.me/971527329994?text=Hello%20Venture%20Zone%2C%20I%20would%20like%20to%20book%20a%20business%20consultation."
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Talk to an Advisor on WhatsApp"
+     class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-teal hover:bg-teal-hover text-white shadow-xl flex items-center justify-center hover:scale-105 transition">
+    <i class="fab fa-whatsapp text-3xl"></i>
+  </a>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. Booking Modal -->
+  <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-ink/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeModal('booking-modal')" class="absolute top-5 right-5 text-slate-400 hover:text-ink text-xl" aria-label="Close"><i class="fas fa-times"></i></button>
+      <div class="mb-5">
+        <span class="text-xs font-bold text-brand uppercase tracking-wider">Free 30-Minute Session</span>
+        <h3 class="font-display text-2xl font-extrabold text-ink mt-1">Book a Free Consultation</h3>
+      </div>
+
+      <form id="modal-booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">Pick a Time Slot (GST)</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="selectModalSlot(this)" class="slot-btn selected py-2 px-3 rounded-xl border border-slate-300 text-xs font-medium">Tomorrow &middot; 10:00 AM</button>
+            <button type="button" onclick="selectModalSlot(this)" class="slot-btn py-2 px-3 rounded-xl border border-slate-300 text-xs font-medium">Tomorrow &middot; 2:00 PM</button>
+            <button type="button" onclick="selectModalSlot(this)" class="slot-btn py-2 px-3 rounded-xl border border-slate-300 text-xs font-medium">In 2 Days &middot; 11:30 AM</button>
+            <button type="button" onclick="selectModalSlot(this)" class="slot-btn py-2 px-3 rounded-xl border border-slate-300 text-xs font-medium">In 2 Days &middot; 4:00 PM</button>
+          </div>
+        </div>
+
+        <input type="text" required placeholder="Full Name *" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand outline-none" />
+        <input type="email" required placeholder="Email Address *" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand outline-none" />
+        <input type="tel" required placeholder="WhatsApp Number *" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand outline-none" />
+        <select id="booking-topic" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-brand outline-none">
+          <option value="Free Zone vs Mainland">Free Zone vs Mainland</option>
+          <option value="Business planning">Business planning</option>
+          <option value="Tax advisory">Tax advisory</option>
+          <option value="Banking guidance">Banking guidance</option>
+          <option value="Other">Other</option>
+        </select>
+        <textarea rows="2" placeholder="Optional message..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand outline-none"></textarea>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-sm transition">
+          Confirm Free Consultation
+        </button>
+      </form>
+
+      <div id="booking-confirmation" class="hidden text-center py-6 space-y-3">
+        <div class="w-14 h-14 rounded-full bg-teal-soft text-teal flex items-center justify-center mx-auto text-2xl">
+          <i class="fas fa-check"></i>
+        </div>
+        <h4 class="font-display text-xl font-bold text-ink">Consultation Requested!</h4>
+        <p class="text-ink-muted text-sm">Thank you. A Venture Zone advisor will confirm your slot via email and WhatsApp within one business day.</p>
+        <button onclick="closeModal('booking-modal')" class="mt-3 px-6 py-2.5 rounded-xl bg-ink text-white text-sm font-semibold">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Free Guide Download Modal -->
+  <div id="guide-modal" class="hidden fixed inset-0 z-50 bg-ink/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeModal('guide-modal')" class="absolute top-5 right-5 text-slate-400 hover:text-ink text-xl" aria-label="Close"><i class="fas fa-times"></i></button>
+      <h3 class="font-display text-xl font-bold text-ink mb-2">Download the Free Guide</h3>
+      <p class="text-ink-muted text-sm mb-5">Get the Free Zone vs Mainland in the UAE comparison guide sent directly to your inbox.</p>
+      <form id="guide-form" onsubmit="handleGuideSubmit(event)" class="space-y-3">
+        <input type="text" required placeholder="Full Name *" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand outline-none" />
+        <input type="email" required placeholder="Email Address *" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand outline-none" />
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-sm transition">
+          Send Me the PDF Guide
+        </button>
+      </form>
+      <div id="guide-confirmation" class="hidden text-center py-4 space-y-2">
+        <i class="fas fa-check-circle text-whatsapp text-3xl"></i>
+        <p class="font-semibold text-ink">Guide Sent!</p>
+        <p class="text-ink-muted text-sm">Check your inbox for the Free Zone vs Mainland comparison PDF.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Corporate Tax Readiness Quiz Modal -->
+  <div id="tax-quiz-modal" class="hidden fixed inset-0 z-50 bg-ink/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeModal('tax-quiz-modal')" class="absolute top-5 right-5 text-slate-400 hover:text-ink text-xl" aria-label="Close"><i class="fas fa-times"></i></button>
+      <span class="text-xs font-bold text-brand uppercase tracking-wider">5 Quick Questions</span>
+      <h3 class="font-display text-2xl font-extrabold text-ink mt-1 mb-4">Free Corporate Tax Readiness Check</h3>
+
+      <form id="tax-quiz-form" onsubmit="handleTaxQuizSubmit(event)" class="space-y-4 text-sm">
+        <div>
+          <p class="font-semibold text-ink mb-1">1. Where is your business primarily based?</p>
+          <select name="q1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+            <option value="mainland">UAE Mainland</option>
+            <option value="freezone">UAE Free Zone</option>
+            <option value="planning">Still planning</option>
+          </select>
+        </div>
+        <div>
+          <p class="font-semibold text-ink mb-1">2. Expected annual taxable profit?</p>
+          <select name="q2" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+            <option value="under">Below AED 375,000</option>
+            <option value="over">Above AED 375,000</option>
+          </select>
+        </div>
+        <div>
+          <p class="font-semibold text-ink mb-1">3. Where are most of your customers located?</p>
+          <select name="q3" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+            <option value="international">Mostly international / B2B</option>
+            <option value="local">Mostly inside the UAE</option>
+          </select>
+        </div>
+        <div>
+          <p class="font-semibold text-ink mb-1">4. Do you currently maintain monthly bookkeeping records?</p>
+          <select name="q4" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+            <option value="yes">Yes</option>
+            <option value="no">Not yet</option>
+          </select>
+        </div>
+        <div>
+          <p class="font-semibold text-ink mb-1">5. Is your expected annual revenue approaching the VAT threshold?</p>
+          <select name="q5" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+            <option value="unsure">Not sure yet</option>
+            <option value="yes">Yes, likely</option>
+            <option value="no">No, below threshold</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-sm transition">
+          See My Readiness Summary
+        </button>
+      </form>
+
+      <div id="tax-quiz-result" class="hidden space-y-4 mt-4 p-5 rounded-2xl bg-surface border border-slate-200">
+        <h4 class="font-bold text-ink text-lg">Your Advisory Summary</h4>
+        <p id="tax-summary-text" class="text-slate-700 text-sm leading-relaxed"></p>
+        <button onclick="closeModal('tax-quiz-modal'); openBookingModal('Tax advisory');" class="w-full py-3 rounded-xl bg-brand text-white font-semibold text-sm">
+          Book a Free Consultation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Banking Readiness Review Modal -->
+  <div id="bank-review-modal" class="hidden fixed inset-0 z-50 bg-ink/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeModal('bank-review-modal')" class="absolute top-5 right-5 text-slate-400 hover:text-ink text-xl" aria-label="Close"><i class="fas fa-times"></i></button>
+      <h3 class="font-display text-xl font-bold text-ink mb-2">Free Banking Readiness Review</h3>
+      <p class="text-ink-muted text-sm mb-4">Share your activity and contact details for guidance on preparing bank documents.</p>
+      <form id="bank-form" onsubmit="handleBankSubmit(event)" class="space-y-3">
+        <input type="text" required placeholder="Full Name *" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand outline-none" />
+        <input type="email" required placeholder="Email Address *" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand outline-none" />
+        <input type="tel" required placeholder="WhatsApp Number *" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand outline-none" />
+        <input type="text" required placeholder="Business Activity (e.g., IT Consultancy) *" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand outline-none" />
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-sm transition">
+          Review My Bank Documents
+        </button>
+      </form>
+      <div id="bank-confirmation" class="hidden text-center py-4 space-y-2">
+        <i class="fas fa-check-circle text-teal text-3xl"></i>
+        <p class="font-semibold text-ink">Review Requested!</p>
+        <p class="text-ink-muted text-sm">Our banking advisor will contact you with preparation guidance.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Guide Article Preview Modal -->
+  <div id="article-modal" class="hidden fixed inset-0 z-50 bg-ink/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeModal('article-modal')" class="absolute top-5 right-5 text-slate-400 hover:text-ink text-xl" aria-label="Close"><i class="fas fa-times"></i></button>
+      <span id="article-tag" class="text-xs font-bold text-brand uppercase tracking-wider"></span>
+      <h3 id="article-title" class="font-display text-2xl font-extrabold text-ink mt-1 mb-4"></h3>
+      <div id="article-body" class="text-slate-700 text-sm leading-relaxed space-y-3 mb-6"></div>
+      <div class="pt-4 border-t border-slate-200 flex justify-end">
+        <button onclick="closeModal('article-modal'); openBookingModal('Other');" class="px-6 py-3 rounded-xl bg-brand hover:bg-brand-hover text-white font-semibold text-sm transition">
+          Book a Free Consultation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    const guidesData = [
+      {
+        tag: "Structure & Planning",
+        title: "Questions to Answer Before Starting a Business in Dubai",
+        body: [
+          "Before deciding on any UAE structure, founders benefit from answering four foundational questions: where customers are located, whether a physical office is needed, which activities are planned, and expected headcount over the first two years.",
+          "Taking time to clarify these points prevents costly pivots later and ensures your business plan aligns smoothly with tax and banking expectations."
+        ]
+      },
+      {
+        tag: "Tax Advisory",
+        title: "Corporate Tax in the UAE: What New Businesses Should Know",
+        body: [
+          "UAE corporate tax rules distinguish between mainland profit thresholds and free zone qualifying income conditions.",
+          "Maintaining clean monthly bookkeeping, clear intercompany documentation, and awareness of filing timelines helps founders stay prepared from day one."
+        ]
+      },
+      {
+        tag: "Banking Guidance",
+        title: "Choosing the Best Business Bank Account in the UAE",
+        body: [
+          "Digital business accounts and traditional UAE banks each serve different operating models, client geographies, and documentation profiles.",
+          "Preparing a concise business summary, expected client regions, and proof of address before applying supports smoother compliance checks."
+        ]
+      }
+    ];
+
+    let selectedHeroTopic = 'Free Zone vs Mainland';
+
+    const pageDefaultTopics = {
+      'home': 'Other',
+      'freezone-mainland': 'Free Zone vs Mainland',
+      'services': 'Business planning',
+      'tax': 'Tax advisory',
+      'banking': 'Banking guidance',
+      'guides': 'Other',
+      'about': 'Other',
+      'contact': 'Other'
+    };
+
+    let currentPageId = 'home';
+
+    function selectHeroTopic(btn, topic) {
+      selectedHeroTopic = topic;
+      document.querySelectorAll('#hero-topic-grid .selector-card').forEach(card => {
+        card.classList.remove('active-choice');
+      });
+      btn.classList.add('active-choice');
+      const display = document.getElementById('hero-selected-topic');
+      if (display) display.textContent = topic;
+    }
+
+    function openBookingWithHeroTopic() {
+      openBookingModal(selectedHeroTopic);
+    }
+
+    function navigateTo(pageId) {
+      currentPageId = pageId;
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('data-nav') === pageId);
+      });
+
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenu) mobileMenu.classList.add('hidden');
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function openBookingModal(topic) {
+      const modal = document.getElementById('booking-modal');
+      document.getElementById('modal-booking-form').classList.remove('hidden');
+      document.getElementById('booking-confirmation').classList.add('hidden');
+      const resolvedTopic = topic || pageDefaultTopics[currentPageId] || 'Other';
+      document.getElementById('booking-topic').value = resolvedTopic;
+      modal.classList.remove('hidden');
+    }
+
+    function openGuideModal() {
+      document.getElementById('guide-form').classList.remove('hidden');
+      document.getElementById('guide-confirmation').classList.add('hidden');
+      document.getElementById('guide-modal').classList.remove('hidden');
+    }
+
+    function openTaxQuizModal() {
+      document.getElementById('tax-quiz-form').classList.remove('hidden');
+      document.getElementById('tax-quiz-result').classList.add('hidden');
+      document.getElementById('tax-quiz-modal').classList.remove('hidden');
+    }
+
+    function openBankReviewModal() {
+      document.getElementById('bank-form').classList.remove('hidden');
+      document.getElementById('bank-confirmation').classList.add('hidden');
+      document.getElementById('bank-review-modal').classList.remove('hidden');
+    }
+
+    function openArticleModal(index) {
+      const guide = guidesData[index];
+      document.getElementById('article-tag').textContent = guide.tag;
+      document.getElementById('article-title').textContent = guide.title;
+      document.getElementById('article-body').innerHTML = guide.body.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('article-modal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function selectModalSlot(btn) {
+      btn.parentElement.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
+    function selectInlineSlot(btn) {
+      btn.parentElement.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
+    function toggleFaq(btn) {
+      const answer = btn.nextElementSibling;
+      const icon = btn.querySelector('i');
+      answer.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      document.getElementById('modal-booking-form').classList.add('hidden');
+      document.getElementById('booking-confirmation').classList.remove('hidden');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contact-success').classList.remove('hidden');
+      e.target.reset();
+    }
+
+    function handleGuideSubmit(e) {
+      e.preventDefault();
+      document.getElementById('guide-form').classList.add('hidden');
+      document.getElementById('guide-confirmation').classList.remove('hidden');
+    }
+
+    function handleBankSubmit(e) {
+      e.preventDefault();
+      document.getElementById('bank-form').classList.add('hidden');
+      document.getElementById('bank-confirmation').classList.remove('hidden');
+    }
+
+    function handleTaxQuizSubmit(e) {
+      e.preventDefault();
+      const q1 = e.target.q1.value;
+      const q2 = e.target.q2.value;
+      const q4 = e.target.q4.value;
+      let msg = "";
+      if (q1 === "freezone") {
+        msg += "As a Free Zone business, your tax treatment depends on whether your revenue qualifies as qualifying income. ";
+      } else {
+        msg += q2 === "over"
+          ? "With expected profits above AED 375,000, profits above the threshold are generally subject to 9% corporate tax. "
+          : "With expected profits below AED 375,000, businesses generally fall under the 0% band, while still needing proper record-keeping. ";
+      }
+      if (q4 === "no") {
+        msg += "Setting up monthly bookkeeping early will help you stay organized for future filings. ";
+      }
+      msg += "Book a free consultation to review your exact situation with an advisor.";
+      document.getElementById('tax-summary-text').textContent = msg;
+      document.getElementById('tax-quiz-form').classList.add('hidden');
+      document.getElementById('tax-quiz-result').classList.remove('hidden');
+    }
+
+    // Set initial active state
+    document.addEventListener('DOMContentLoaded', () => {
+      navigateTo('home');
+    });
+  </script>
+</body>
+</html>
